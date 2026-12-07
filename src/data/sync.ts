@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { coalesce, rebase } from '../domain/merge';
-import { use, type Assets, type DB, type Unsub } from '../platform/claude';
+import { use, type Assets, type DB, type Unsub } from '../platform';
 import { local, type BlobRow } from './local';
 import { hooks, patchDoc, patchPhoto } from './repo';
 import { feed } from './importer';
@@ -70,7 +70,7 @@ async function pushOutbox() {
         await withTimeout(g.op === 'set' ? ref.set(g.data) : ref.update(g.data), 20_000);
         await local.outbox.bulkDelete(g.ids.map((e) => e.seq!));
       } catch (e) {
-        if (codeOf(e) !== 'invalid_argument') throw e; // network / platform: retry next round
+        if (!['invalid_argument', 'permission_denied'].includes(codeOf(e))) throw e; // network / platform: retry next round
         for (const x of g.ids) await local.outbox.update(x.seq!, { poisoned: (e as { message?: string }).message ?? 'Rejected by server' });
       }
     }

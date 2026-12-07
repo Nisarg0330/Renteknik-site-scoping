@@ -3,7 +3,7 @@ import * as repo from '../data/repo';
 import { planExport, splitParts, type ExportPhoto } from '../domain/exportPlan';
 import { segment } from '../domain/naming';
 import { live, type Panel, type Site } from '../domain/types';
-import { blobUrl, use } from '../platform/claude';
+import { assetBlob, use } from '../platform';
 import { buildWorkbook, PALETTE_KEYS, type MissingPhoto, type Palette } from './workbook';
 
 export const PART_BYTES = 1024 ** 3; // F6: 1 GB parts
@@ -40,8 +40,7 @@ async function original(p: ExportPhoto): Promise<Blob | null> {
   const row = await local.blobs.get(p.photo.id);
   if (row?.original) return row.original;
   if (!p.photo.assetId) return null;
-  const r = await fetch(blobUrl(p.photo.assetId));
-  return r.ok ? r.blob() : null;
+  return assetBlob(p.photo.assetId);
 }
 
 export interface Progress { step: string; done: number; total: number }
@@ -76,7 +75,7 @@ export async function runExport(site: Site, panels: Panel[], withPhotos: boolean
   for (const [n, part] of parts.entries()) {
     onProgress({ step: parts.length > 1 ? `Zipping part ${n + 1} of ${parts.length}` : 'Zipping', done: n, total: parts.length });
     const entries: { name: string; input: Blob | Response }[] = n === 0 ? [{ name: `${plan.root}/${plan.workbookName}`, input: wb }] : [];
-    if (n === 0) for (const d of docs) entries.push({ name: `${plan.root}/Documents/${segment(d.filename.replace(/\.[^.]+$/, ''))}.${d.filename.split('.').pop()}`, input: await fetch(blobUrl(d.assetId!)) });
+    if (n === 0) for (const d of docs) entries.push({ name: `${plan.root}/Documents/${segment(d.filename.replace(/\.[^.]+$/, ''))}.${d.filename.split('.').pop()}`, input: await assetBlob(d.assetId!) });
     for (const p of part) entries.push({ name: p.path, input: blobs.get(p.photo.id)! });
     const zip = await downloadZip(entries).blob();
     const name = parts.length > 1 ? `${plan.root}-part${n + 1}of${parts.length}.zip` : `${plan.root}.zip`;

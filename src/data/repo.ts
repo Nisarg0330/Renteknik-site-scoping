@@ -2,7 +2,7 @@ import { newId } from '../domain/ids';
 import { deepMerge, nextItemNumber } from '../domain/merge';
 import { feeder } from '../domain/validate';
 import { live, type Item, type Meta, type OwnerType, type Panel, type Photo, type Site, type SiteDocument, type Zone } from '../domain/types';
-import { use } from '../platform/claude';
+import { use } from '../platform';
 import { local, panelPath, sitePath, type BlobRow } from './local';
 
 // The only way the UI changes data. Each call = one Dexie transaction that

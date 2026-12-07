@@ -4,6 +4,7 @@ import { Button, Card, EmptyState, StatusChip } from '../components/ui';
 import { href, type Route } from '../app/router';
 import { useViewer } from '../app/viewer';
 import { DeletedSites, PilotMetrics } from './metrics';
+import { auth, BACKEND } from '../platform';
 import { retryFailed, useEngine, useSyncCounts, useSyncStatus } from '../data/sync';
 
 // Phase 0 placeholders (DESIGN.pdf build order step 1). Real screens replace these phase by phase.
@@ -68,8 +69,9 @@ export function Settings() {
         <div className="rows">
           <div><span>Name</span><span>{v?.name || '—'}</span></div>
           <div><span>Access</span><span>{v ? (v.isOwner ? 'Owner' : v.canEdit ? 'Editor' : 'Contributor') : '—'}</span></div>
-          <div><span>App version</span><span>1.0 · Pilot</span></div>
+          <div><span>App version</span><span>1.0 · Pilot{BACKEND === 'supabase' ? ' · Supabase' : ''}</span></div>
         </div>
+        {BACKEND === 'supabase' && <div className="acts"><Button onClick={() => void auth().then((x) => x?.signOut())}>Sign out</Button></div>}
       </Card>
       <a className="card row-link" href={href('help')}><span className="grow"><b>Getting started guide</b><span className="cap">Install, the two rules, capture, export, import</span></span><ArrowRight size={18} aria-hidden /></a>
       {(!v || v.canEdit || v.isOwner) && <PilotMetrics />}

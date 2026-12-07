@@ -1,8 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, ChevronLeft, ChevronRight, ImageOff, Plus, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useBlob } from '../data/hooks';
-import { blobUrl } from '../platform/claude';
+import { assetUrl } from '../platform';
 import type { Photo } from '../domain/types';
+
+const urlCache = new Map<string, Promise<string>>();
+/** Resolves an uploaded asset id to a URL (async: Supabase signs its download links). */
+export function useAssetUrl(id: string | null): string | null {
+  const [u, setU] = useState<string | null>(null);
+  useEffect(() => {
+    if (!id) { setU(null); return; }
+    let live = true;
+    if (!urlCache.has(id)) urlCache.set(id, assetUrl(id).catch((e) => { urlCache.delete(id); throw e; }));
+    urlCache.get(id)!.then((x) => live && setU(x), () => live && setU(null));
+    return () => { live = false; };
+  }, [id]);
+  return u;
+}
 
 /** Best available source: bytes on this device first, then the uploaded asset. */
 export function usePhotoSrc(p: Photo, kind: 'preview' | 'original'): string | null {
@@ -10,9 +24,9 @@ export function usePhotoSrc(p: Photo, kind: 'preview' | 'original'): string | nu
   const blob = kind === 'preview' ? row?.preview ?? null : row?.original ?? row?.preview ?? null;
   const url = useMemo(() => (blob ? URL.createObjectURL(blob) : null), [blob]);
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
-  if (url) return url;
   const id = kind === 'preview' ? p.previewAssetId ?? p.assetId : p.assetId ?? p.previewAssetId;
-  return id ? blobUrl(id) : null;
+  const remote = useAssetUrl(url ? null : id);
+  return url ?? remote;
 }
 
 /** 'waiting' | 'uploading' | 'failed' | null (synced or remote). */

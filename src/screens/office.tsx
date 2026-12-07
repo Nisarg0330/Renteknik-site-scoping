@@ -9,7 +9,7 @@ import { buildHierarchy, type HierRow } from '../domain/hierarchy';
 import { ISSUE_LABEL } from '../domain/exportPlan';
 import { amps, voltage } from '../domain/validate';
 import { itemLabel, live, type Panel, type Site, type SiteDocument } from '../domain/types';
-import { blobUrl, use } from '../platform/claude';
+import { assetBlob, assetUrl, use } from '../platform';
 import { href } from '../app/router';
 import { useOnline, useViewer } from '../app/viewer';
 import { preflight, runExport, type Progress } from '../export/run';
@@ -260,7 +260,7 @@ export function DocumentsTab({ site }: { site: Site }) {
     }
   };
   const download = async (d: SiteDocument) => {
-    const blob = await (await fetch(blobUrl(d.assetId!))).blob();
+    const blob = await assetBlob(d.assetId!);
     const dl = await use('downloads');
     if (dl) await dl.save({ filename: d.filename, data: blob });
     else window.open(URL.createObjectURL(blob));
@@ -277,7 +277,7 @@ export function DocumentsTab({ site }: { site: Site }) {
         : <div className="list">{docs.map((d) => (
           <div key={d.id} className="row-link">
             <FileText size={20} aria-hidden />
-            <a className="grow" href={d.assetId ? blobUrl(d.assetId) : undefined} target="_blank" rel="noreferrer"><b>{d.filename}</b><span className="cap">{mb(d.bytes)} · {d.sourcePath ? 'Imported' : 'Uploaded'}</span></a>
+            <a className="grow" href="#" onClick={(e) => { e.preventDefault(); if (d.assetId) void assetUrl(d.assetId).then((u) => window.open(u, '_blank', 'noopener')); }}><b>{d.filename}</b><span className="cap">{mb(d.bytes)} · {d.sourcePath ? 'Imported' : 'Uploaded'}</span></a>
             <button type="button" className="iconbtn" aria-label={`Download ${d.filename}`} onClick={() => void download(d)}><Download size={20} /></button>
             <button type="button" className="iconbtn" aria-label={`Delete ${d.filename}`} onClick={() => setDel(d)}><Trash2 size={20} /></button>
           </div>

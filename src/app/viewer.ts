@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { use } from '../platform/claude';
+import { use } from '../platform';
 
 export interface Viewer { name: string; avatarUrl: string; isOwner: boolean; canEdit: boolean }
 

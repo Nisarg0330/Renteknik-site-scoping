@@ -1,4 +1,5 @@
 import { Shell } from './Shell';
+import { AuthGate } from './SignIn';
 import { useRoute, type Route } from './router';
 import { Placeholder, Settings, Sync } from '../screens/screens';
 import { Import } from '../screens/import';
@@ -34,5 +35,5 @@ function Screen({ route }: { route: Route }) {
 
 export function App() {
   const route = useRoute();
-  return <Shell route={route} title={TITLES[route.name]}><Screen route={route} /></Shell>;
+  return <AuthGate><Shell route={route} title={TITLES[route.name]}><Screen route={route} /></Shell></AuthGate>;
 }

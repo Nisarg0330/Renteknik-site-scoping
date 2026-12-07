@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { deviceId, local } from '../data/local';
-import { use, type Assets, type DB, type Downloads } from '../platform/claude';
+import { use, type Assets, type DB, type Downloads } from '../platform';
 import { Camera, Copy, Download, RefreshCw } from 'lucide-react';
 import { Button, Card, StatusChip } from '../components/ui';
 import { href } from '../app/router';

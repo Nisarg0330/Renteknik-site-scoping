@@ -337,3 +337,8 @@ a.card.row-link { margin-top: var(--gap); padding: var(--s-4) var(--pad-card); }
   .card { padding: var(--s-3); border: var(--line) solid var(--hairline); }
   .card.accent { color: var(--ink); }
 }
+
+/* ---------- sign in (Supabase build) ---------- */
+.signin { min-height: 100dvh; display: grid; place-items: center; padding: var(--margin); }
+.signin-box { width: 100%; max-width: var(--sheet-w); display: grid; gap: var(--gap); }
+.signin .ident { justify-content: center; }
