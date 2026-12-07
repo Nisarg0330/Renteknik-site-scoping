@@ -1,0 +1,133 @@
+/* Design tokens — DESIGN.pdf "Design tokens". The ONLY file allowed hex values and px sizes. */
+:root {
+  color-scheme: light;
+  --canvas: #EEF0F3;
+  --surface: #FFFFFF;
+  --surface-sunken: #F4F5F7;
+  --hairline: #E6E8EC;
+  --ink: #0B0B0C;
+  --on-ink: #FFFFFF;
+  --ink-2: #5F6670;
+  --ink-3: #9AA0A8;
+  /* TODO(design): CONFIRM — brand accent. Renteknik's own logo uses teal #00808A / orange #F39A1E (docs/Overview.pdf). */
+  --accent: #3B5BF0;
+  --accent-soft: #E8ECFE;
+  --on-accent: #FFFFFF;
+  --brand-secondary: #F5B82E; /* TODO(design): CONFIRM */
+  --logo-a: #00808A; /* TODO(design): CONFIRM — replace the drawn mark with the official SVG */
+  --logo-b: #F39A1E;
+  --type-main: #2FBF71;
+  --type-submain: #F5B82E;
+  --type-panel: #3B5BF0;
+  --type-unset: #C9CDD3;
+  --ok: #2FBF71;
+  --warn: #E8A317;
+  --danger: #E5484D;
+  --flash: #FFFFFF;
+
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --t-display: 400 56px/60px var(--font);
+  --t-h1: 400 32px/38px var(--font);
+  --t-h2: 600 20px/26px var(--font);
+  --t-stat: 400 36px/40px var(--font);
+  --t-body: 400 15px/22px var(--font);
+  --t-label: 500 13px/18px var(--font);
+  --t-caption: 400 12px/16px var(--font);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-7: 32px; --s-8: 40px; --s-9: 48px;
+  --pad-card: 24px;
+  --gap: 16px;
+  --margin: 32px;
+  --content-max: 1360px;
+
+  --r-card: 24px;
+  --r-inner: 16px;
+  --r-pill: 999px;
+  --r-icon: 12px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, .04);
+  --shadow-pop: 0 8px 24px rgba(16, 24, 40, .12);
+
+  --line: 1px;
+  --focus: 2px;
+  --tap: 44px;
+  --btn-md: 40px;
+  --btn-lg: 48px;
+  --chip-h: 32px;
+  --icon-btn: 40px;
+  --avatar: 40px;
+  --logo-tile: 44px;
+  --capture: 72px;
+  --topbar-h: 72px;
+  --phonebar-h: 56px;
+  --tabbar-h: 64px;
+  --dot: 8px;
+  --badge: 16px;
+  --icon: 20px;
+  --icon-lg: 48px;
+  --search-w: 280px;
+  --slide: 8px;
+  --stripe: 6px;
+  --tile: 88px;
+  --tile-sm: 48px;
+  --indent: 24px;
+  --gauge-h: 12px;
+  --tree-line: 1.5px;
+  --num-inline: 96px;
+  --sheet-w: 480px;
+  --field-max: 560px;
+  --ring: 4px;
+  --scrim: rgba(11, 11, 12, .45);
+  --viewer-bg: #000000;
+  --on-viewer: #FFFFFF;
+  /* Excel export fills: fixed, not themed (dark mode must not change the workbook) */
+  --xl-brand: #00808A; /* TODO(design): CONFIRM */
+  --xl-header: #0B0B0C;
+  --xl-on-header: #FFFFFF;
+  --xl-zone: #E6E8EC;
+  --xl-panel: #F4F5F7;
+  --xl-warn: #FDF1D3;
+  --xl-danger: #FDE1E2;
+  --xl-main: #2FBF71;
+  --xl-submain: #F5B82E;
+  --xl-panel-type: #3B5BF0;
+  --xl-unset: #9AA0A8;
+
+  --dur-page: 180ms;
+  --dur-sheet: 240ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Dark: same tokens at night. Viewer may force a theme with data-theme. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0E0F12; --surface: #17191D; --surface-sunken: #1F2227; --hairline: #2A2D33;
+  --ink: #F5F6F7; --on-ink: #0B0B0C; --ink-2: #A3A9B3; --ink-3: #6E747D;
+  --accent: #5B78FF; --accent-soft: #1E2647;
+  --type-main: #3DD68C; --type-submain: #F7C454; --type-panel: #5B78FF; --type-unset: #3A3E45;
+  --ok: #3DD68C; --warn: #F5B82E; --danger: #FF6369;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --canvas: #0E0F12; --surface: #17191D; --surface-sunken: #1F2227; --hairline: #2A2D33;
+    --ink: #F5F6F7; --on-ink: #0B0B0C; --ink-2: #A3A9B3; --ink-3: #6E747D;
+    --accent: #5B78FF; --accent-soft: #1E2647;
+    --type-main: #3DD68C; --type-submain: #F7C454; --type-panel: #5B78FF; --type-unset: #3A3E45;
+    --ok: #3DD68C; --warn: #F5B82E; --danger: #FF6369;
+  }
+}
+
+/* Phone (< 640 px) and tablet sizes. */
+@media (max-width: 1023px) { :root { --margin: 20px; } }
+@media (max-width: 639px) {
+  :root {
+    --t-display: 400 40px/44px var(--font);
+    --t-h1: 400 26px/32px var(--font);
+    --pad-card: 16px;
+    --margin: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-page: 120ms; --dur-sheet: 0ms; --slide: 0px; }
+}
