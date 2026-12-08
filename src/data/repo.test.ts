@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { local } from './local';
 import * as repo from './repo';
-import { live } from '../domain/types';
+import { live } from '@renteknik/domain';
 
 const jpg = (n: number) => new File([new Uint8Array([0xff, 0xd8, n])], `IMG_${n}.jpg`, { type: 'image/jpeg' });
 

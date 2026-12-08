@@ -1,27 +1,11 @@
 import { local } from '../data/local';
-import * as repo from '../data/repo';
-import { planExport, splitParts, type ExportPhoto } from '../domain/exportPlan';
-import { segment } from '../domain/naming';
-import { live, type Panel, type Site } from '../domain/types';
+import { markExported, PART_BYTES, preflight } from '../data/repo';
+import { splitParts, type ExportPhoto } from '@renteknik/domain';
+import { segment } from '@renteknik/domain';
+import { live, type Panel, type Site } from '@renteknik/domain';
 import { assetBlob, use } from '../platform';
+export { PART_BYTES, preflight } from '../data/repo';
 import { buildWorkbook, PALETTE_KEYS, type MissingPhoto, type Palette } from './workbook';
-
-export const PART_BYTES = 1024 ** 3; // F6: 1 GB parts
-
-/** Photos whose original is neither uploaded nor on this device: another phone still holds them. */
-export async function preflight(site: Site, panels: Panel[]) {
-  const plan = planExport(site, panels);
-  const rows = await local.blobs.bulkGet(plan.photos.map((p) => p.photo.id));
-  const waiting = plan.photos.filter((p, i) => !p.photo.assetId && !rows[i]?.original);
-  const hier = plan.hierarchy;
-  return {
-    plan, waiting,
-    localOnly: plan.photos.filter((p, i) => !p.photo.assetId && rows[i]?.original).length,
-    bytes: plan.photos.reduce((n, p) => n + p.photo.bytes, 0),
-    notSet: hier.filter((r) => !r.item && r.issues.includes('not_set')).length,
-    noBreaker: hier.filter((r) => r.item && r.issues.includes('missing_breaker')).length,
-  };
-}
 
 const palette = (): Palette => {
   const cs = getComputedStyle(document.documentElement);
@@ -38,7 +22,7 @@ async function save(filename: string, data: Blob) {
 
 async function original(p: ExportPhoto): Promise<Blob | null> {
   const row = await local.blobs.get(p.photo.id);
-  if (row?.original) return row.original;
+  if (row?.original) return row.original as Blob; // web: always a Blob
   if (!p.photo.assetId) return null;
   return assetBlob(p.photo.assetId);
 }
@@ -88,4 +72,3 @@ export async function runExport(site: Site, panels: Panel[], withPhotos: boolean
   return names;
 }
 
-const markExported = (site: Site) => repo.updateSite(site.id, { status: 'exported', lastExportedAt: new Date().toISOString() });

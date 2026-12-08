@@ -10,6 +10,7 @@ Source of truth, in `docs/`:
 Rules
 - Colours, sizes, radii, spacing only in `src/styles/tokens.css`; `npm run check:tokens` enforces it.
 - All claude.ai runtime access goes through `src/platform/claude.ts`.
-- Domain logic in `src/domain/` stays pure and unit-tested (`npm test`).
+- Domain logic in `packages/domain/` (shared by web and `apps/mobile`) stays pure and unit-tested (`npm test`).
+- Phone app: `apps/mobile` (Expo). Its theme is generated from tokens.css: `npm run tokens:mobile`. Install its packages with `npx expo install` from `apps/mobile`.
 - Publish: `npm run build`, then publish `dist/` to artifact `72842200-0643-4e99-95d3-af7b6057b1c2`
   (remove stale `assets/*` files from the artifact).

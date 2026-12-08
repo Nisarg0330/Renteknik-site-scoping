@@ -5,8 +5,8 @@ import { Confirm, NameSheet, NumberField, PanelTypeTag, SegmentedControl, Select
 import { PhotoStrip, PhotoTile, PhotoViewer } from '../components/photos';
 import { usePanels, useSite } from '../data/hooks';
 import * as repo from '../data/repo';
-import { amps, STANDARD_VOLTAGES, voltage } from '../domain/validate';
-import { itemLabel, live, type Item, type Panel, type Photo, type Site } from '../domain/types';
+import { amps, STANDARD_VOLTAGES, voltage } from '@renteknik/domain';
+import { itemLabel, live, type Item, type Panel, type Photo, type Site } from '@renteknik/domain';
 import { href } from '../app/router';
 
 // TODO(design): CONFIRM — amp presets

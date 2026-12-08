@@ -5,7 +5,7 @@ import { useSyncCounts } from '../data/sync';
 import { local } from '../data/local';
 import * as repo from '../data/repo';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { captureMinutes } from '../domain/metrics';
+import { captureMinutes } from '@renteknik/domain';
 
 // PRD success metrics, measured from the data the app already holds.
 

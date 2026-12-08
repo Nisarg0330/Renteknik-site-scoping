@@ -11,6 +11,6 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) => {
     if (/#[0-9a-fA-F]{3,8}\b(?![-\w])|\b\d+(\.\d+)?px\b/.test(line)) bad.push(`${p}:${i + 1}: ${line.trim()}`);
   });
 });
-walk('src');
+['src', 'apps/mobile/src'].forEach(walk);
 if (bad.length) { console.error('Hard-coded colour/size outside tokens.css:\n' + bad.join('\n')); process.exit(1); }
 console.log('tokens ok');

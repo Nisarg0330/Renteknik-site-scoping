@@ -50,7 +50,7 @@ docs/          PRD, TRD, design spec, phase plan, platform spike results
 
 - **Design tokens:** colours, sizes, radii and spacing live only in `src/styles/tokens.css`. `npm run check:tokens` enforces this.
 - **Platform access:** all claude.ai runtime access goes through `src/platform/claude.ts`.
-- **Domain logic:** `src/domain/` stays pure and unit-tested.
+- **Domain logic:** `packages/domain/` stays pure and unit-tested; the web app and the phone app (`apps/mobile`) both use it.
 - **Writes:** every data change goes through `src/data/repo.ts`. One local transaction updates the record and queues it for sync.
 - **Specs:** behaviour follows `docs/PRD.pdf` and the look follows `docs/DESIGN.pdf`. Items marked `CONFIRM` in the design spec keep their default and carry a `// TODO(design): CONFIRM` comment.
 

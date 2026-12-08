@@ -2,8 +2,8 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { local } from './local';
 import { attach, commitImport, feed, relPath } from './importer';
-import { planImport, type FileRef } from '../domain/importPlan';
-import { live } from '../domain/types';
+import { planImport, type FileRef } from '@renteknik/domain';
+import { live } from '@renteknik/domain';
 
 const file = (p: string) => Object.assign(new File([new Uint8Array(5)], p.split('/').at(-1)!, { type: p.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg' }), { relPath: p });
 const refs = (paths: string[]): FileRef<File>[] => paths.map((p) => { const f = file(p); return { path: relPath(f).split('/'), size: f.size, file: f }; });

@@ -1,38 +1,9 @@
 import Dexie, { type Table } from 'dexie';
-import { newId } from '../domain/ids';
-import type { Panel, Site } from '../domain/types';
+import { newId, type Panel, type Site } from '@renteknik/domain';
+import type { BlobRow, BlobState, OutboxEntry, Store } from '@renteknik/data';
 
-/** One pending write to a platform document, replayed in seq order. */
-export interface OutboxEntry {
-  seq?: number;
-  path: string; // 'sites/{id}' or 'sites/{id}/panels/{id}'
-  op: 'set' | 'update';
-  data: Record<string, unknown>;
-  poisoned?: string; // rejected by the server; shown under Sync issues
-}
-
-// pending = imported, bytes still in the source folder (fed in by the importer)
-export type BlobState = 'pending' | 'local' | 'waiting' | 'uploading' | 'synced' | 'failed';
-
-/** Photo bytes on this device. The photo record itself lives in its site/panel doc. */
-export interface BlobRow {
-  photoId: string;
-  siteId: string;
-  docPath: string; // doc that holds the photo record
-  original: Blob | null; // evicted 7 days after sync
-  preview: Blob | null;
-  mime: string;
-  state: BlobState;
-  attempts: number;
-  nextAt: number;
-  error: string | null;
-  createdAt: number;
-  syncedAt: number | null;
-  previewAssetId?: string;
-  kind?: 'photo' | 'doc';
-  sourcePath?: string; // imported: relative path in the source folder
-  size?: number;
-}
+export type { BlobRow, BlobState, OutboxEntry } from '@renteknik/data';
+export { panelPath, sitePath } from '@renteknik/data';
 
 class LocalDB extends Dexie {
   meta!: Table<{ key: string; value: unknown }, string>;
@@ -49,8 +20,32 @@ class LocalDB extends Dexie {
 
 export const local = new LocalDB();
 
-export const sitePath = (siteId: string) => `sites/${siteId}`;
-export const panelPath = (siteId: string, panelId: string) => `sites/${siteId}/panels/${panelId}`;
+/** The shared data layer's view of IndexedDB. */
+export const store: Store = {
+  tx: (fn) => local.transaction('rw', [local.sites, local.panels, local.outbox, local.blobs], fn),
+  sites: { get: (id) => local.sites.get(id), put: async (d) => { await local.sites.put(d); } },
+  panels: {
+    get: (id) => local.panels.get(id),
+    put: async (d) => { await local.panels.put(d); },
+    bySite: (siteId) => local.panels.where('siteId').equals(siteId).toArray(),
+  },
+  outbox: {
+    add: async (e) => { await local.outbox.add(e); },
+    head: (n) => local.outbox.orderBy('seq').limit(n).toArray(),
+    byPath: (path) => local.outbox.where('path').equals(path).sortBy('seq'),
+    remove: (seqs) => local.outbox.bulkDelete(seqs),
+    poison: async (seq, why) => { await local.outbox.update(seq, { poisoned: why }); },
+    clearPoison: async () => { await local.outbox.toCollection().modify((e) => { delete e.poisoned; }); },
+    count: async () => ({ all: await local.outbox.count(), poisoned: await local.outbox.filter((e) => !!e.poisoned).count() }),
+  },
+  blobs: {
+    get: (id) => local.blobs.get(id),
+    put: async (rows) => { await local.blobs.bulkPut(rows); },
+    update: async (id, patch) => { await local.blobs.update(id, patch); },
+    remove: (ids) => local.blobs.bulkDelete(ids),
+    byState: (...states: BlobState[]) => local.blobs.where('state').anyOf(states).sortBy('createdAt'),
+  },
+};
 
 /** Stable per-browser id; regenerated if the OS evicted storage (which is itself a signal). */
 export async function deviceId(): Promise<{ id: string; fresh: boolean }> {

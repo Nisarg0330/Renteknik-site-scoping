@@ -45,6 +45,7 @@
   --r-inner: 16px;
   --r-pill: 999px;
   --r-icon: 12px;
+  --shadow-ink: #101828; /* phone: shadow colour; opacity and blur set per elevation in apps/mobile/src/ui.tsx */
   --shadow-card: 0 1px 2px rgba(16, 24, 40, .04);
   --shadow-pop: 0 8px 24px rgba(16, 24, 40, .12);
 

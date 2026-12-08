@@ -3,7 +3,7 @@ import { AlertTriangle, CheckCircle2, ChevronRight, FolderInput, FolderOpen, Lap
 import { Button, Card, EmptyState, StatusChip, toast } from '../components/ui';
 import { useSites } from '../data/hooks';
 import { attach, commitImport, relPath, useImportProgress } from '../data/importer';
-import { planImport, type ImportPlan, type SkipReason, type WarnCode } from '../domain/importPlan';
+import { planImport, type ImportPlan, type SkipReason, type WarnCode } from '@renteknik/domain';
 import { href } from '../app/router';
 import { useOnline } from '../app/viewer';
 

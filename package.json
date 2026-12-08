@@ -10,9 +10,11 @@
     "build": "vite build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs && node scripts/tokens-to-ts.mjs --check",
     "dev:supabase": "vite --mode supabase",
-    "build:supabase": "vite build --mode supabase --outDir dist-supabase"
+    "build:supabase": "vite build --mode supabase --outDir dist-supabase",
+    "tokens:mobile": "node scripts/tokens-to-ts.mjs",
+    "mobile": "npm --workspace @renteknik/mobile run start"
   },
   "type": "module",
   "dependencies": {
@@ -24,9 +26,11 @@
     "exceljs": "^4.4.0",
     "heic2any": "^0.0.4",
     "lucide-react": "^1.88.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "ulid": "^3.0.2"
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "ulid": "^3.0.2",
+    "@renteknik/domain": "*",
+    "@renteknik/data": "*"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
@@ -37,5 +41,13 @@
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
-  "private": true
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
 }

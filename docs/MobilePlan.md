@@ -92,7 +92,7 @@ The `Backend` interface is the current `platform/claude.ts` surface: document ge
 | # | Milestone | Done when |
 |---|---|---|
 | M0 | Supabase set up; `platform/supabase.ts` adapter; web app runs on it (claude.ai build kept for the pilot) | Web app works end to end on the new backend; existing pilot data migrated |
-| M1 | Monorepo: `packages/domain` and `packages/sync` extracted; Expo app skeleton, theme from tokens | Domain tests pass in both apps; app runs on a real iPhone and Android phone |
+| M1 | npm workspaces; `packages/domain` extracted (web app stays at the repo root); Expo app `apps/mobile` with sign-in and a live sites list; theme generated from tokens.css. `packages/sync` moves to M2, when the phone gets its own offline store | Domain tests pass; both apps typecheck and bundle; app runs on a real iPhone and Android phone |
 | M2 | Sites / zones / panels / items screens, SQLite store, offline outbox | Create a site fully offline, reconnect, see it on the laptop |
 | M3 | **Camera:** VisionCamera capture loop, previews, background upload | 20 breakers in under 5 min; shutter-to-ready under 1 s; uploads finish with the app closed |
 | M4 | Item editing, photo viewer, hierarchy fields, sync screen, roles | Feature parity with the web phone screens |

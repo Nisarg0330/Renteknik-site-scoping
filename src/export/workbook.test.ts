@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import ExcelJS from 'exceljs';
 import { buildWorkbook, type Palette } from './workbook';
-import { planExport } from '../domain/exportPlan';
-import type { Meta, Panel, Site } from '../domain/types';
+import { planExport } from '@renteknik/domain';
+import type { Meta, Panel, Site } from '@renteknik/domain';
 
 const m = (id: string): Meta => ({ id, createdAt: '', updatedAt: '', createdBy: '', updatedBy: '', deletedAt: null });
 const site: Site = {

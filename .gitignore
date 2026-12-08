@@ -3,3 +3,4 @@ dist/
 *.local
 dist-supabase/
 *-debug.log
+.expo/

@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "Site Scoping",
+    "slug": "renteknik-scoping",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.renteknik.sitescoping"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.renteknik.sitescoping",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-sqlite",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Site Scoping photographs electrical panels and breakers for site scoping."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Add existing photos of panels and breakers to a site.",
+          "cameraPermission": "Site Scoping photographs electrical panels and breakers for site scoping."
+        }
+      ],
+      "expo-document-picker",
+      "expo-sharing"
+    ],
+    "scheme": "renteknik",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "82fb4ca3-4b2d-4d0b-8ec8-385c8b403119"
+      }
+    },
+    "owner": "nisarg0330"
+  }
+}

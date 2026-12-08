@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { extOf, type FileRef, type ImportPlan } from '../domain/importPlan';
-import type { Item, Panel, Photo, Site, SiteDocument, Zone } from '../domain/types';
+import { extOf, type FileRef, type ImportPlan } from '@renteknik/domain';
+import type { Item, Panel, Photo, Site, SiteDocument, Zone } from '@renteknik/domain';
 import { local, panelPath, sitePath, type BlobRow } from './local';
 import { DOC_TYPES, hooks, meta } from './repo';
 

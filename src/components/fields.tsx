@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
-import type { PanelType } from '../domain/types';
-import type { Check } from '../domain/validate';
+import type { PanelType } from '@renteknik/domain';
+import type { Check } from '@renteknik/domain';
 import { Button } from './ui';
 
 /** Text that saves on blur / Enter — one write per edit, not per keystroke. */

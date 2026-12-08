@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, ChevronLeft, ChevronRight, ImageOff, Plus, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useBlob } from '../data/hooks';
 import { assetUrl } from '../platform';
-import type { Photo } from '../domain/types';
+import type { Photo } from '@renteknik/domain';
 
 const urlCache = new Map<string, Promise<string>>();
 /** Resolves an uploaded asset id to a URL (async: Supabase signs its download links). */
@@ -22,7 +22,7 @@ export function useAssetUrl(id: string | null): string | null {
 export function usePhotoSrc(p: Photo, kind: 'preview' | 'original'): string | null {
   const row = useBlob(p.id);
   const blob = kind === 'preview' ? row?.preview ?? null : row?.original ?? row?.preview ?? null;
-  const url = useMemo(() => (blob ? URL.createObjectURL(blob) : null), [blob]);
+  const url = useMemo(() => (blob ? URL.createObjectURL(blob as Blob) : null), [blob]);
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
   const id = kind === 'preview' ? p.previewAssetId ?? p.assetId : p.assetId ?? p.previewAssetId;
   const remote = useAssetUrl(url ? null : id);
